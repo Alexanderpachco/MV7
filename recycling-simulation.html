@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Reciclaje | Monedas Verdes</title>
+    <meta name="description" content="Simula tu reciclaje y gana Monedas Verdes con nuestra IA.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- TensorFlow & Teachable Machine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Specific styles for this page */
+        .simulation-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .webcam-wrapper {
+            width: 100%;
+            max-width: 300px;
+            /* Limit width */
+            height: 300px;
+            /* Smaller height */
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 0 auto 30px;
+            /* Center it */
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover;
+        }
+
+        .simulation-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .stat-card {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .stat-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        .points-display {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .detected-item {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+            min-height: 40px;
+        }
+
+        .progress-bars {
+            margin-top: 20px;
+        }
+
+        .label-score {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .label-name {
+            width: 150px;
+            font-weight: 500;
+        }
+
+        .bar-container {
+            flex: 1;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0 10px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--secondary-color);
+            width: 0%;
+            transition: width 0.2s;
+        }
+
+        #start-btn {
+            display: block;
+            margin: 0 auto 30px;
+            min-width: 200px;
+        }
+
+        .message-box {
+            background-color: #e8f5e9;
+            border-left: 5px solid var(--primary-color);
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary-color);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header (Same as index) -->
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <i class="ph-fill ph-plant"></i>
+                <a href="index.html" style="text-decoration:none; color:inherit;">
+                    <span>Monedas Verdes</span>
+                </a>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="companies.html">Empresas</a></li>
+                    <li><a href="map.html">Mapa</a></li>
+                    <li><a href="user-dashboard.html">Mi Billetera</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="user-dashboard.html" class="btn btn-outline">Perfil</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="simulation-hero"
+        style="background: var(--primary-color); padding: 60px 0; color: white; text-align: center;">
+        <div class="container">
+            <h1>Simulador de Reciclaje</h1>
+            <p>La IA reconoce tus residuos y te premia con Monedas Verdes.</p>
+        </div>
+    </section>
+
+    <section class="simulation-section">
+        <div class="container">
+            <div class="simulation-container">
+
+                <div class="message-box" id="reward-message">
+                    <h3>¡Excelente!</h3>
+                    <p>Has reciclado <strong id="msg-item">Objeto</strong>. Ganaste <strong id="msg-points">0</strong>
+                        MV.</p>
+                </div>
+
+                <div class="webcam-wrapper" id="webcam-container">
+                    <div class="spinner" id="loader"></div>
+                    <!-- Webcam canvas will go here -->
+                </div>
+
+                <button id="start-btn" class="btn btn-primary" onclick="init()">
+                    <i class="ph-fill ph-camera"></i> Iniciar Escáner
+                </button>
+
+                <div class="simulation-stats">
+                    <div class="stat-card">
+                        <h3>Objeto Detectado</h3>
+                        <div class="detected-item" id="label-container">Esperando...</div>
+                        <div class="progress-bars" id="prob-container">
+                            <!-- Bars generated by JS -->
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Tus Ganancias (Simulación)</h3>
+                        <div class="points-display">
+                            <i class="ph-fill ph-coin-vertical"></i>
+                            <span id="total-mv">0</span>
+                        </div>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: #888;">Monedas Verdes acumuladas en esta
+                            sesión</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <div class="logo">Monedas Verdes</div>
+                <p>IA para un futuro sostenible.</p>
+            </div>
+            <div class="footer-bottom" style="width: 100%;">
+                <p>&copy; 2025 Monedas Verdes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+        // Teachable Machine Model URL
+        const URL = "https://teachablemachine.withgoogle.com/models/obJP4r10Y/";
+
+        let model, webcam, labelContainer, maxPredictions;
+        let isRunning = false;
+
+        // State for rewards
+        let totalMV = 0;
+        let lastDetectionTime = 0;
+        let currentDetectedClass = "";
+        let detectionDuration = 0;
+
+        // Reward system mapping (generic until we know specific labels)
+        // We will populate this map once we load the model and see the labels
+        // Or we can just set defaults for "Class 1", "Class 2" etc if labels are generic.
+        let rewardsMap = {};
+
+        async function init() {
+            if (isRunning) return;
+
+            const startBtn = document.getElementById("start-btn");
+            startBtn.disabled = true;
+            startBtn.innerText = "Cargando modelo...";
+            document.getElementById("loader").style.display = "block";
+
+            const modelURL = URL + "model.json";
+            const metadataURL = URL + "metadata.json";
+
+            try {
+                model = await tmImage.load(modelURL, metadataURL);
+                maxPredictions = model.getTotalClasses();
+
+                // Setup Webcam
+                const flip = true;
+                webcam = new tmImage.Webcam(300, 300, flip); // Smaller resolution
+                await webcam.setup(); // request access
+                await webcam.play();
+
+                isRunning = true;
+                window.requestAnimationFrame(loop);
+
+                // Update DOM
+                document.getElementById("webcam-container").appendChild(webcam.canvas);
+                document.getElementById("loader").style.display = "none";
+                startBtn.style.display = "none"; // Hide button after start
+
+                // Init label containers
+                labelContainer = document.getElementById("label-container");
+                const probContainer = document.getElementById("prob-container");
+
+                // Clear previous
+                probContainer.innerHTML = "";
+
+                // Generate bars for each class
+                for (let i = 0; i < maxPredictions; i++) {
+                    const div = document.createElement("div");
+                    div.className = "label-score";
+
+                    const name = document.createElement("span");
+                    name.className = "label-name";
+                    let originalLabel = model.getClassLabels()[i];
+                    // Initialize rewards map based on specific keywords
+                    const labelLower = originalLabel.toLowerCase();
+                    let points = 0;
+
+                    // Specific logic for User Request: Ropa, Botella, Latas
+                    if (labelLower.includes("ropa") || labelLower.includes("clothes") || labelLower.includes("shirt") || labelLower.includes("jaket")) {
+                        points = 30;
+                    }
+                    else if (labelLower.includes("botella") || labelLower.includes("bottle") || labelLower.includes("plastico")) {
+                        points = 20;
+                    }
+                    else if (labelLower.includes("lata") || labelLower.includes("can") || labelLower.includes("aluminum")) {
+                        points = 10;
+                    }
+                    else if (labelLower.includes("nada") || labelLower.includes("background") || labelLower.includes("fondo")) {
+                        points = 0;
+                    }
+                    else {
+                        points = 1; // Default for others
+                    }
+
+                    name.innerText = `${originalLabel} (${points} MV)`;
+
+                    const barBox = document.createElement("div");
+                    barBox.className = "bar-container";
+                    const barFill = document.createElement("div");
+                    barFill.className = "bar-fill";
+                    barFill.id = "bar-" + i;
+
+                    barBox.appendChild(barFill);
+                    div.appendChild(name);
+                    div.appendChild(barBox);
+                    probContainer.appendChild(div);
+
+                    rewardsMap[originalLabel] = points;
+                }
+
+            } catch (error) {
+                console.error(error);
+                alert("Error al acceder a la cámara o cargar el modelo. Verifica tus permisos.");
+                startBtn.innerText = "Error - Reintentar";
+                startBtn.disabled = false;
+                document.getElementById("loader").style.display = "none";
+            }
+        }
+
+        async function loop() {
+            webcam.update(); // update the webcam frame
+            await predict();
+            window.requestAnimationFrame(loop);
+        }
+
+        async function predict() {
+            // prediction #1: input pixels through the network
+            const prediction = await model.predict(webcam.canvas);
+
+            let highestProb = 0;
+            let bestClass = "";
+
+            for (let i = 0; i < maxPredictions; i++) {
+                const classPrediction = prediction[i].className;
+                const probability = prediction[i].probability.toFixed(2);
+
+                // Update bars
+                const bar = document.getElementById("bar-" + i);
+                if (bar) {
+                    bar.style.width = (probability * 100) + "%";
+                }
+
+                if (prediction[i].probability > highestProb) {
+                    highestProb = prediction[i].probability;
+                    bestClass = classPrediction;
+                }
+            }
+
+            // Display best class
+            labelContainer.innerText = bestClass;
+
+            // Reward Logic
+            // If confident (>90%) and it's a "valuable" class (points > 0)
+            // And we hold it for a bit (simulate "scanning")
+            if (highestProb > 0.95 && rewardsMap[bestClass] > 0) {
+                if (currentDetectedClass === bestClass) {
+                    detectionDuration++;
+                } else {
+                    currentDetectedClass = bestClass;
+                    detectionDuration = 0;
+                }
+
+                // If held for ~60 frames (approx 1-2 sec)
+                if (detectionDuration === 50) {
+                    giveReward(bestClass, rewardsMap[bestClass]);
+                }
+            } else {
+                detectionDuration = 0;
+                currentDetectedClass = "";
+            }
+        }
+
+        function giveReward(className, points) {
+            totalMV += points;
+            document.getElementById("total-mv").innerText = totalMV;
+
+            // Show message
+            const msgBox = document.getElementById("reward-message");
+            document.getElementById("msg-item").innerText = className;
+            document.getElementById("msg-points").innerText = points;
+
+            msgBox.style.display = "block";
+            msgBox.classList.add("animate__animated", "animate__bounceIn");
+
+            // Hide message after 3 seconds
+            setTimeout(() => {
+                msgBox.style.display = "none";
+            }, 3000);
+
+            // Trigger Confetti
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>

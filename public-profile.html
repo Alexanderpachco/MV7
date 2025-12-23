@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Público - Monedas Verdes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="public-profile-body">
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <i class="ph-fill ph-plant"></i>
+                <span>Monedas Verdes</span>
+            </div>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="companies.html">Empresas</a>
+                <a href="map.html">Mapa</a>
+            </nav>
+            <div class="auth-buttons">
+                <a href="user-dashboard.html" class="btn btn-outline">Ir a mi Panel</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Profile Header) -->
+    <section class="profile-hero-advanced">
+        <div class="profile-bg-pattern"></div>
+        <div class="container">
+            <div class="profile-main-card">
+                <img src="https://ui-avatars.com/api/?name=Maria+G&background=random&size=256" alt="User"
+                    class="profile-avatar-xxl">
+                <div class="profile-info-advanced">
+                    <h1>Maria Gonzalez <i class="ph-fill ph-seal-check" style="color: #4fc3f7; font-size: 1.5rem;"
+                            title="Verificado"></i></h1>
+                    <span class="profile-handle">@mariag_eco • Se unió en 2024</span>
+
+                    <div class="badges-row" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <span class="level-badge-pill" style="background: rgba(255,255,255,0.2);">
+                            <i class="ph-fill ph-tree"></i> Nivel: Bosque (Embajador)
+                        </span>
+                        <span class="level-badge-pill" style="background: rgba(255,235,59,0.3); color: #fff;">
+                            <i class="ph-fill ph-crown"></i> Top 5% Impacto
+                        </span>
+                    </div>
+
+                    <p style="margin-top: 15px; opacity: 0.9; max-width: 600px;">
+                        Apasionada por el reciclaje y la movilidad sostenible. Ayudando a construir un futuro más verde,
+                        una validación a la vez. 🌍♻️
+                    </p>
+                </div>
+
+                <button class="btn btn-primary" style="margin-left: auto;">+ Seguir</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Stats Bar -->
+    <div class="container">
+        <div class="profile-stats-overlay">
+            <div class="stat-item-adv">
+                <h3 id="stat-mv">2,450</h3>
+                <p>MV Generadas</p>
+            </div>
+            <div class="stat-item-adv">
+                <h3 id="stat-validations">42</h3>
+                <p>Empresas Validadas</p>
+            </div>
+            <div class="stat-item-adv">
+                <h3 id="stat-co2">120kg</h3>
+                <p>CO2 Ahorrado Est.</p>
+            </div>
+            <div class="stat-item-adv">
+                <h3 id="stat-followers">850</h3>
+                <p>Raíces (Seguidores)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="container" style="margin-top: 50px; padding-bottom: 80px;">
+
+        <!-- Tabs Navigation -->
+        <div class="profile-tabs-nav">
+            <button class="tab-btn active" onclick="openTab('validations')"><i class="ph-seal-check"></i>
+                Validaciones</button>
+            <button class="tab-btn" onclick="openTab('roots')"><i class="ph-users"></i> Raíces</button>
+            <button class="tab-btn" onclick="openTab('reviews')"><i class="ph-star"></i> Reseñas</button>
+        </div>
+
+        <!-- Tab 1: Validations (Impact Gallery) -->
+        <div id="tab-validations" class="tab-content active">
+            <div class="section-header" style="text-align: left; margin-bottom: 30px;">
+                <h3>Galería de Impacto</h3>
+                <p>Empresas únicas validadas por Maria. <i class="ph-info"
+                        title="Solo se muestra la mejor validación por empresa"></i></p>
+            </div>
+
+            <div class="impact-grid" id="impact-gallery">
+                <!-- Javascript will populate this -->
+            </div>
+        </div>
+
+        <!-- Tab 2: Roots (Network) -->
+        <div id="tab-roots" class="tab-content">
+            <div class="roots-container">
+                <div class="roots-header">
+                    <h3>Red Ecológica</h3>
+                    <input type="text" placeholder="Buscar en raíces..."
+                        style="padding: 8px; border-radius: 20px; border: 1px solid #ddd;">
+                </div>
+                <div class="friends-grid" id="friends-grid">
+                    <!-- Javascript will populate this -->
+                    <div class="friend-bubble">
+                        <img src="https://ui-avatars.com/api/?name=Carlos+R&background=random" alt="User">
+                        <div class="friend-info">
+                            <strong>Carlos Ruiz</strong>
+                            <span>Nivel Árbol</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="network-viz-placeholder"
+                    style="margin-top: 30px; height: 300px; background: #f0f7f0; border-radius: 15px; display: flex; align-items: center; justify-content: center; color: #888;">
+                    <p><i class="ph-graph"></i> Visualización de Grafo de Conexiones (Próximamente)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Reviews -->
+        <div id="tab-reviews" class="tab-content">
+            <div class="feed-section" style="max-width: 800px; margin: 0 auto;">
+                <div id="reviews-feed">
+                    <!-- JS will populate -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container footer-bottom">
+            <p>&copy; 2025 Monedas Verdes. Protocolo de Impacto Ecológico.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mock Data ---
+        const VALIDATIONS_DATA = [
+            { id: 1, company: "EcoStore Ltda.", img: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80", date: "12 Dic 2024", type: "Compra Sostenible" },
+            { id: 2, company: "Green Café", img: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80", date: "10 Dic 2024", type: "Uso de Taza Propia" },
+            { id: 3, company: "BiciTaller Pro", img: "https://images.unsplash.com/photo-1485965120184-e224f7a1dbfe?auto=format&fit=crop&w=400&q=80", date: "05 Dic 2024", type: "Mantenimiento" },
+            { id: 4, company: "Mercado Orgánico", img: "https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=400&q=80", date: "28 Nov 2024", type: "Sin Plástico" },
+            { id: 5, company: "Vivero Central", img: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=400&q=80", date: "20 Nov 2024", type: "Plantación" },
+            { id: 6, company: "Moda Consciente", img: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=400&q=80", date: "15 Nov 2024", type: "Ropa Segunda Mano" }
+        ];
+
+        const REVIEWS_DATA = [
+            { id: 1, company: "EcoStore Ltda.", rating: 5, text: "Excelente variedad de productos a granel. El personal es muy amable y te ayudan a pesar tus propios envases. Totalmente recomendado para empezar zero waste.", date: "Hace 2 días" },
+            { id: 2, company: "Green Café", rating: 4, text: "El café es delicioso y me encanta que den descuento por traer mi termo. El ambiente es muy relajado.", date: "Hace 1 semana" }
+        ];
+
+        // --- Logic ---
+
+        function openTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            // Show current
+            document.getElementById(`tab-${tabName}`).classList.add('active');
+
+            // Highlight Button
+            // Using event.currentTarget if triggered by click, otherwise logic need selecting by index or attribute
+            const btns = document.querySelectorAll('.tab-btn');
+            if (tabName === 'validations') btns[0].classList.add('active');
+            if (tabName === 'roots') btns[1].classList.add('active');
+            if (tabName === 'reviews') btns[2].classList.add('active');
+        }
+
+        function renderGallery() {
+            const container = document.getElementById('impact-gallery');
+            container.innerHTML = '';
+
+            VALIDATIONS_DATA.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'impact-card';
+                card.innerHTML = `
+                    <div class="impact-img-container">
+                        <img src="${item.img}" alt="${item.company}">
+                        <div class="verified-badge-corner"><i class="ph-fill ph-seal-check"></i></div>
+                    </div>
+                    <div class="impact-info">
+                        <h4>${item.company}</h4>
+                        <p class="date-meta">${item.type} • ${item.date}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderReviews() {
+            const container = document.getElementById('reviews-feed');
+            container.innerHTML = '';
+
+            REVIEWS_DATA.forEach(rev => {
+                const card = document.createElement('div');
+                card.className = 'social-post-card'; // Reuse style
+                card.innerHTML = `
+                    <div class="post-header">
+                        <div class="post-info">
+                            <h4>Validación en <strong>${rev.company}</strong></h4>
+                            <div class="star-rating" style="color: #FFB300;">
+                                ${'★'.repeat(rev.rating)}${'☆'.repeat(5 - rev.rating)}
+                            </div>
+                        </div>
+                        <span class="date-meta">${rev.date}</span>
+                    </div>
+                    <div class="post-content">
+                        <p>${rev.text}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderNetwork() {
+            const container = document.getElementById('friends-grid');
+            // Add some mock friends
+            for (let i = 0; i < 8; i++) {
+                const bubble = document.createElement('div');
+                bubble.className = 'friend-bubble';
+                bubble.innerHTML = `
+                     <img src="https://ui-avatars.com/api/?name=User+${i}&background=random" alt="User">
+                        <div class="friend-info">
+                            <strong>Usuario ${i + 1}</strong>
+                            <span>Conexión N.2</span>
+                        </div>
+                `;
+                container.appendChild(bubble);
+            }
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+            renderReviews();
+            renderNetwork();
+            initScrollAnimations(); // From global script if available, else ignored
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Panel - Monedas Verdes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- p5.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="sketch.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar user-sidebar">
+            <div class="sidebar-header">
+                <i class="ph-fill ph-plant"></i>
+                <span>Mi Espacio</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="active" onclick="switchTab('tree')"><i class="ph-duotone ph-tree"></i> Mi Árbol</a>
+                <a href="#" onclick="switchTab('social')"><i class="ph-duotone ph-users"></i> Hacer Raíces</a>
+                <a href="#" onclick="switchTab('validation')"><i class="ph-duotone ph-camera"></i> Validación</a>
+                <a href="#" onclick="switchTab('missions')"><i class="ph-duotone ph-list-checks"></i> Misiones</a>
+                <a href="recycling-simulation.html"><i class="ph-duotone ph-recycle"></i> Simulador</a>
+                <a href="#" onclick="switchTab('wallet')"><i class="ph-duotone ph-wallet"></i> Wallet MV</a>
+                <a href="#" onclick="switchTab('referrals')"><i class="ph-duotone ph-users-three"></i> Referidos</a>
+                <a href="#" onclick="switchTab('profile')"><i class="ph-duotone ph-user-circle"></i> Perfil</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="index.html"><i class="ph-duotone ph-sign-out"></i> Salir</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="header-welcome">
+                    <h2>Hola, <span id="user-name">Alex</span></h2>
+                    <p class="plan-badge" id="user-plan">Plan Gratis</p>
+                </div>
+                <div class="user-profile-mini">
+                    <div class="mv-balance-mini">
+                        <i class="ph-fill ph-coin-vertical"></i> <span id="header-balance">0</span> MV
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Alex+P&background=81C784&color=fff" alt="Profile">
+                </div>
+            </header>
+
+            <!-- Tab: Tree (Gamification) -->
+            <div id="tab-tree" class="dashboard-tab active">
+                <div class="tree-container">
+                    <div class="tree-visual">
+                        <!-- Tree SVG/Icon will be injected here based on level -->
+                        <div id="tree-icon-wrapper" class="tree-stage-seed">
+                            <i class="ph-fill ph-plant" id="main-tree-icon"></i>
+                        </div>
+                        <!-- Fruits Container -->
+                        <div id="fruits-container">
+                            <!-- Fruits injected via JS -->
+                        </div>
+                    </div>
+                    <div class="tree-stats">
+                        <div class="tree-stat">
+                            <h4>Nivel del Árbol</h4>
+                            <p id="tree-level-name">Semilla</p>
+                            <div class="exp-bar-container">
+                                <div class="exp-fill" id="exp-fill" style="width: 0%"></div>
+                            </div>
+                            <small id="exp-text">0 / 100 EXP</small>
+                        </div>
+                        <div class="tree-stat">
+                            <h4>Frutos (MV)</h4>
+                            <p id="tree-fruits-count">0</p>
+                        </div>
+                        <div class="tree-stat">
+                            <h4>Próxima Expiración</h4>
+                            <p id="next-expiration">--:--</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements-section">
+                    <h3>Mis Logros</h3>
+                    <div class="badges-grid">
+                        <div class="badge-item locked" id="badge-first-fruit">
+                            <div class="badge-icon"><i class="ph-fill ph-apple-logo"></i></div>
+                            <span>Primer Fruto</span>
+                        </div>
+                        <div class="badge-item locked" id="badge-ranger">
+                            <div class="badge-icon"><i class="ph-fill ph-binoculars"></i></div>
+                            <span>Guardabosques</span>
+                        </div>
+                        <div class="badge-item locked" id="badge-sower">
+                            <div class="badge-icon"><i class="ph-fill ph-hand-heart"></i></div>
+                            <span>Sembrador</span>
+                        </div>
+                        <div class="badge-item locked" id="badge-cultivator">
+                            <div class="badge-icon"><i class="ph-fill ph-currency-dollar"></i></div>
+                            <span>Cultivador</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Social Feed (Hacer Raíces) -->
+            <div id="tab-social" class="dashboard-tab">
+                <div class="social-hero">
+                    <div class="section-title" style="margin-bottom: 5px;">
+                        <h3>Hacer Raíces</h3>
+                        <div class="header-actions">
+                            <!-- Filters Could Go Here -->
+                        </div>
+                    </div>
+                    <p>Conecta a través del impacto. Cada reseña válida fortalece el ecosistema.</p>
+                </div>
+
+                <div class="social-layout">
+                    <!-- Left Column: Feed -->
+                    <div class="social-main">
+                        <!-- Post Creator -->
+                        <div class="create-post-enhanced">
+                            <div class="create-post-header">
+                                <img src="https://ui-avatars.com/api/?name=Alex+P&background=81C784&color=fff"
+                                    alt="User" class="user-avatar-sm">
+                                <strong>Comparte tu impacto</strong>
+                            </div>
+                            <div class="post-input-area">
+                                <textarea id="post-text"
+                                    placeholder="¿Qué acción ecológica realizaste hoy? Cuéntanos tu experiencia..."></textarea>
+
+                                <div class="media-upload-zone" id="media-dropzone"
+                                    onclick="document.getElementById('post-media-input').click()">
+                                    <i class="ph-duotone ph-camera-plus"></i>
+                                    <p>Foto o Video Obligatorio (Prueba Real)</p>
+                                    <input type="file" id="post-media-input" accept="image/*,video/*"
+                                        style="display: none;" onchange="handleFileSelect(this)">
+                                </div>
+                                <div id="file-preview-name"
+                                    style="text-align: center; color: var(--primary-color); font-weight: 600; margin-bottom: 10px;">
+                                </div>
+
+                                <div class="post-options">
+                                    <select class="select-company" id="post-company">
+                                        <option value="">Selecciona Empresa (Opcional)</option>
+                                        <option value="EcoStore Ltda.">EcoStore Ltda.</option>
+                                        <option value="Green Café">Green Café</option>
+                                        <option value="BiciTaller Pro">BiciTaller Pro</option>
+                                    </select>
+
+                                    <div class="rating-input" style="display: flex; align-items: center; gap: 5px;">
+                                        <span>Calificación:</span>
+                                        <select class="select-company" id="post-rating">
+                                            <option value="5">5 Estrellas</option>
+                                            <option value="4">4 Estrellas</option>
+                                            <option value="3">3 Estrellas</option>
+                                        </select>
+                                    </div>
+
+                                    <button class="btn btn-primary" onclick="submitSocialPost()">
+                                        <i class="ph-paper-plane-right"></i> Publicar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feed Container -->
+                        <div id="social-feed-container">
+                            <!-- Posts injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Sidebar -->
+                    <div class="social-sidebar">
+
+                        <!-- Connections Panel -->
+                        <div class="roots-panel">
+                            <h3><i class="ph-duotone ph-tree-structure"></i> Mis Raíces</h3>
+                            <div class="connections-list">
+                                <div class="connection-card">
+                                    <div class="user-min-info">
+                                        <img src="https://ui-avatars.com/api/?name=Maria+G&background=random"
+                                            alt="User">
+                                        <div>
+                                            <strong>Maria G.</strong>
+                                            <div style="font-size: 0.8rem; color: #666;">Amante del reciclaje</div>
+                                        </div>
+                                    </div>
+                                    <button class="connect-btn"><i class="ph-plus"></i></button>
+                                </div>
+                                <div class="connection-card">
+                                    <div class="user-min-info">
+                                        <img src="https://ui-avatars.com/api/?name=Juan+P&background=random" alt="User">
+                                        <div>
+                                            <strong>Juan P.</strong>
+                                            <div style="font-size: 0.8rem; color: #666;">Bici-usuario</div>
+                                        </div>
+                                    </div>
+                                    <button class="connect-btn"><i class="ph-plus"></i></button>
+                                </div>
+                            </div>
+                            <div style="margin-top: 15px;">
+                                <small>Raíces compartidas:</small>
+                                <div class="shared-roots-visual" title="Visualización de conexiones ecológicas"></div>
+                            </div>
+                        </div>
+
+                        <!-- Ranking Panel -->
+                        <div class="roots-panel">
+                            <h3><i class="ph-duotone ph-trophy"></i> Top Empresas</h3>
+                            <div class="ranking-widget">
+                                <div class="ranking-widget-item">
+                                    <span>1. EcoStore Ltda.</span>
+                                    <span class="ranking-score">1540 pts</span>
+                                </div>
+                                <div class="ranking-widget-item">
+                                    <span>2. Green Café</span>
+                                    <span class="ranking-score">1250 pts</span>
+                                </div>
+                                <div class="ranking-widget-item">
+                                    <span>3. BiciTaller Pro</span>
+                                    <span class="ranking-score">980 pts</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Weekly Validation -->
+            <div id="tab-validation" class="dashboard-tab">
+                <div class="section-title">
+                    <h3>Validación Semanal</h3>
+                    <p>Sube una foto/video en el local para habilitar pagos MV. <span id="validation-limit-info"></span>
+                    </p>
+                </div>
+
+                <div class="validation-container">
+                    <!-- Upload Card -->
+                    <div class="validation-card upload-card">
+                        <h4>Nueva Validación</h4>
+                        <form id="validation-form">
+                            <div class="form-group">
+                                <label>Selecciona Empresa</label>
+                                <select id="validation-company-select" required>
+                                    <option value="">-- Elige un local --</option>
+                                    <option value="1">EcoStore Ltda.</option>
+                                    <option value="2">Green Café</option>
+                                    <option value="3">BiciTaller Pro</option>
+                                </select>
+                            </div>
+                            <div class="file-upload-area" id="validation-dropzone">
+                                <i class="ph-duotone ph-camera"></i>
+                                <p>Toca para subir foto/video</p>
+                                <input type="file" id="validation-file" accept="image/*,video/*" required>
+                            </div>
+                            <div id="validation-preview"></div>
+                            <button type="submit" class="btn btn-primary btn-block" id="btn-validate">Validar
+                                Evidencia</button>
+                        </form>
+                    </div>
+
+                    <!-- Status List -->
+                    <div class="validation-status-section">
+                        <h4>Mis Tokens Activos</h4>
+                        <div id="active-tokens-list" class="tokens-list">
+                            <!-- Injected by JS -->
+                            <div class="empty-state">No tienes empresas habilitadas esta semana.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Missions -->
+            <div id="tab-missions" class="dashboard-tab">
+                <div class="section-title">
+                    <h3>Misiones Ecológicas</h3>
+                    <p>Completa misiones para ganar frutos (MV) y EXP.</p>
+                </div>
+
+                <div class="mission-filters">
+                    <button class="mission-filter active" onclick="filterMissions('all')">Todas</button>
+                    <button class="mission-filter" onclick="filterMissions('personal')">Personales</button>
+                    <button class="mission-filter" onclick="filterMissions('corporate')">Empresariales</button>
+                    <button class="mission-filter" onclick="filterMissions('community')">Comunitarias</button>
+                </div>
+
+                <div class="missions-grid">
+                    <!-- Missions injected by JS -->
+                </div>
+            </div>
+
+            <!-- Tab: Wallet -->
+            <div id="tab-wallet" class="dashboard-tab">
+                <div class="wallet-grid">
+                    <!-- Main Balance -->
+                    <div class="wallet-overview">
+                        <div class="balance-big">
+                            <span id="wallet-balance">0</span> <small>MV</small>
+                        </div>
+                        <div class="balance-total-cop" style="font-size: 1.2rem; color: #666; margin-bottom: 15px;">
+                            ≈ <span id="wallet-balance-value">$0 COP</span>
+                        </div>
+                        <div class="wallet-details">
+                            <p>Valor actual: <span id="mv-value">$20</span> COP / MV</p>
+                            <p>Vigencia base: <span id="mv-validity">24</span> horas</p>
+                        </div>
+                    </div>
+
+                    <div class="quotation-widget glass-effect">
+                        <div class="quote-header">
+                            <div class="quote-title-group">
+                                <i class="ph-fill ph-chart-line-up"></i>
+                                <h4>Cotización Oficial MV</h4>
+                            </div>
+                            <span class="live-badge pulse">En vivo</span>
+                        </div>
+
+                        <div class="quote-main-display">
+                            <span class="currency-symbol">$</span>
+                            <span class="main-val" id="quote-value-display">7</span>
+                            <span class="currency-code">COP</span>
+                        </div>
+
+                        <div class="quote-factors-grid">
+                            <!-- Base -->
+                            <div class="factor-item" title="Valor Base Fijo">
+                                <div class="factor-label"><i class="ph-coins"></i> Base</div>
+                                <div class="factor-value" id="quote-base">$7</div>
+                            </div>
+                            <!-- Impact -->
+                            <div class="factor-item" title="Factor de Impacto">
+                                <div class="factor-label"><i class="ph-hand-heart"></i> Impacto</div>
+                                <div class="factor-value positive" id="quote-impact-mult">x1.0</div>
+                            </div>
+                            <!-- Level -->
+                            <div class="factor-item" title="Factor de Nivel">
+                                <div class="factor-label"><i class="ph-tree-evergreen"></i> Nivel</div>
+                                <div class="factor-value positive" id="quote-level-bonus">x1.0</div>
+                                <div class="factor-sub" id="quote-level-name">(Semilla)</div>
+                            </div>
+                            <!-- Validity -->
+                            <div class="factor-item" title="Factor de Vigencia">
+                                <div class="factor-label"><i class="ph-clock"></i> Vigencia</div>
+                                <div class="factor-value positive" id="quote-validity-bonus">x1.0</div>
+                            </div>
+                            <!-- Company -->
+                            <div class="factor-item" title="Factor de Empresa">
+                                <div class="factor-label"><i class="ph-buildings"></i> Empresa</div>
+                                <div class="factor-value positive" id="quote-company-bonus">x1.0</div>
+                            </div>
+                        </div>
+
+                        <div class="quote-footer-formula">
+                            <small><i class="ph-function"></i> Fórmula: VB × FI × FN × FV × FE</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Historial de Transacciones</h3>
+                    <table class="wallet-table">
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Monto</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wallet-history">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Tab: Referrals -->
+            <div id="tab-referrals" class="dashboard-tab">
+                <div class="referral-hero">
+                    <h3>Invita amigos y haz crecer tu árbol</h3>
+                    <p>Referidos Gratis: +24h vigencia de frutos.<br>Referidos Pagos: +Valor MV y Nivel de Árbol.</p>
+                    <div class="referral-link-box">
+                        <input type="text" value="monedasverdes.com/ref/alex123" readonly id="ref-link">
+                        <button class="btn btn-primary" onclick="copyRefLink()">Copiar</button>
+                    </div>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="ph-duotone ph-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="ref-count-free">0</h3>
+                            <p>Referidos Gratis</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon"><i class="ph-duotone ph-star"></i></div>
+                        <div class="stat-info">
+                            <h3 id="ref-count-paid">0</h3>
+                            <p>Referidos Pagos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab: Profile -->
+            <div id="tab-profile" class="dashboard-tab">
+                <div class="profile-form-container">
+                    <h3>Mi Perfil</h3>
+                    <form id="user-profile-form">
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" value="Alexander Pachco" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" value="alex@example.com" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label>Ciudad</label>
+                            <input type="text" value="Bogotá">
+                        </div>
+                        <button type="button" class="btn btn-primary">Guardar Cambios</button>
+                        <a href="public-profile.html" target="_blank" class="btn btn-outline"
+                            style="margin-left: 10px;">
+                            <i class="ph-eye"></i> Ver Perfil Público
+                        </a>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Evidence Modal -->
+    <div id="evidence-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeEvidenceModal()">&times;</span>
+            <h3 id="modal-mission-title">Subir Evidencia</h3>
+            <p>Sube una foto o video para validar tu misión.</p>
+            <div class="file-upload">
+                <i class="ph-duotone ph-upload-simple"></i>
+                <p>Arrastra tu archivo aquí</p>
+                <input type="file" id="evidence-file">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 20px;" onclick="submitEvidence()">Enviar
+                para Revisión</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
